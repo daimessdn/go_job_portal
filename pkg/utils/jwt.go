@@ -1,7 +1,6 @@
 package utils
 
 import (
-	"fmt"
 	"os"
 	"time"
 
@@ -39,7 +38,6 @@ func ValidateToken(tokenString string) (*Claims, error) {
 		return []byte(os.Getenv("JWT_SECRET")), nil
 	})
 
-	fmt.Println("ini error jwt", err, claims)
 	if err != nil || !token.Valid {
 		return nil, err
 	}

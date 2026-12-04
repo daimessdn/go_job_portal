@@ -1,7 +1,6 @@
 package auth
 
 import (
-	"fmt"
 	"job_portal/pkg/utils"
 	"net/http"
 
@@ -18,9 +17,6 @@ func AuthMiddleware() gin.HandlerFunc {
 		}
 
 		claims, err := utils.ValidateToken(token)
-
-		fmt.Println("ini error")
-		fmt.Println(err)
 
 		if err != nil {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "invalid token"})
