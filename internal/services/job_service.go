@@ -17,3 +17,7 @@ func GetAllJobs(db *sql.DB) ([]models.Job, error) {
 func GetAllJobsByUser(db *sql.DB, userID int) ([]models.Job, error) {
 	return repository.GetAllJobsByUser(db, userID)
 }
+
+func GetJobByID(db *sql.DB, id int) (*models.Job, error) {
+	return repository.GetJobByID(db, id)
+}

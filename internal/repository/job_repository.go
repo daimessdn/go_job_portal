@@ -68,3 +68,16 @@ func GetAllJobsByUser(db *sql.DB, userID int) ([]models.Job, error) {
 	return jobs, nil
 
 }
+
+func GetJobByID(db *sql.DB, id int) (*models.Job, error) {
+	job := &models.Job{}
+	row := db.QueryRow("SELECT * FROM jobs WHERE id = ?", id)
+
+	if err := row.Scan(&job.ID, &job.Title, &job.Description, &job.Location, &job.Company, &job.MinSalary, &job.MaxSalary, &job.Type, &job.ExperienceLevel, &job.Skills, &job.UserID, &job.CreatedAt); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, err
+	}
+	return job, nil
+}

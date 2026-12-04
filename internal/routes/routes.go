@@ -24,5 +24,5 @@ func InitRoutes(r *gin.Engine, db *sql.DB) {
 	authenticated.POST("/jobs", handlers.CreateJobHandler(db))
 	authenticated.GET("/jobs", handlers.GetAllJobsHandler(db))
 	authenticated.GET("/jobs-by-user", handlers.GetAllJobsByUserHandler(db))
-
+	authenticated.GET("/jobs/:id", handlers.GetJobByIdHandler(db))
 }
