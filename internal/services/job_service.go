@@ -2,6 +2,7 @@ package services
 
 import (
 	"database/sql"
+	"errors"
 	"job_portal/internal/models"
 	"job_portal/internal/repository"
 )
@@ -20,4 +21,18 @@ func GetAllJobsByUser(db *sql.DB, userID int) ([]models.Job, error) {
 
 func GetJobByID(db *sql.DB, id int) (*models.Job, error) {
 	return repository.GetJobByID(db, id)
+}
+
+func UpdateJob(db *sql.DB, job *models.Job, userID int, isAdmin bool) (*models.Job, error) {
+	existingJob, err := repository.GetJobByID(db, job.ID)
+
+	if err != nil {
+		return nil, err
+	}
+
+	if !isAdmin && existingJob.UserID != userID {
+		return nil, errors.New("unauthorized to update this job")
+	}
+
+	return repository.UpdateJob(db, job)
 }

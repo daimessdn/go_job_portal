@@ -81,3 +81,14 @@ func GetJobByID(db *sql.DB, id int) (*models.Job, error) {
 	}
 	return job, nil
 }
+
+func UpdateJob(db *sql.DB, job *models.Job) (*models.Job, error) {
+	_, err := db.Exec("UPDATE jobs SET title = ?, description = ?, company = ?, location = ?, min_salary = ?, max_salary = ?, type = ?, experience_level = ?, skills = ? WHERE id = ?", job.Title,
+		job.Description, job.Company, job.Location, job.MinSalary, job.MaxSalary, job.Type, job.ExperienceLevel, job.Skills, job.ID)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return job, nil
+}

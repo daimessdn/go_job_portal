@@ -75,3 +75,33 @@ func GetJobByIdHandler(db *sql.DB) gin.HandlerFunc {
 		c.JSON(http.StatusOK, job)
 	}
 }
+
+func UpdateJobHandler(db *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		id, err := strconv.Atoi(c.Param("id"))
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid job ID"})
+			return
+		}
+
+		var job models.Job
+		job.ID = id
+
+		if err := c.ShouldBindJSON(&job); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+
+		userID := c.GetInt("userID")
+		isAdmin := c.GetBool("isAdmin")
+
+		updateJob, err := services.UpdateJob(db, &job, userID, isAdmin)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+
+		c.JSON(http.StatusOK, updateJob)
+	}
+}
