@@ -1,0 +1,46 @@
+# Compiled binaries and libraries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Common build output directories
+bin/
+dist/
+tmp/
+
+# Test binaries, built with `go test -c`
+*.test
+
+# Code coverage and profiling artifacts
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+*.prof
+
+# Go workspace files (use if workspace is local-only)
+go.work
+go.work.sum
+
+# Dependency directory (uncomment if you do not want to commit vendor/)
+# vendor/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor directories
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
