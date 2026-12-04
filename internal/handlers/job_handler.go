@@ -105,3 +105,25 @@ func UpdateJobHandler(db *sql.DB) gin.HandlerFunc {
 		c.JSON(http.StatusOK, updateJob)
 	}
 }
+
+func DeleteJobHandler(db *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		id, err := strconv.Atoi(c.Param("id"))
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid job ID"})
+			return
+		}
+
+		userID := c.GetInt("userID")
+		isAdmin := c.GetBool("isAdmin")
+
+		err = services.DeleteJob(db, id, userID, isAdmin)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"message": "job deleted successfully"})
+	}
+}

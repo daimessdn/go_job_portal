@@ -36,3 +36,17 @@ func UpdateJob(db *sql.DB, job *models.Job, userID int, isAdmin bool) (*models.J
 
 	return repository.UpdateJob(db, job)
 }
+
+func DeleteJob(db *sql.DB, id int, userID int, isAdmin bool) error {
+	existingJob, err := repository.GetJobByID(db, id)
+
+	if err != nil {
+		return err
+	}
+
+	if !isAdmin && existingJob.UserID != userID {
+		return errors.New("unauthorized to delete this job")
+	}
+
+	return repository.DeleteJob(db, id)
+}

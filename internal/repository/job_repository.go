@@ -92,3 +92,13 @@ func UpdateJob(db *sql.DB, job *models.Job) (*models.Job, error) {
 
 	return job, nil
 }
+
+func DeleteJob(db *sql.DB, id int) error {
+	_, err := db.Exec("DELETE FROM jobs WHERE id = ?", id)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

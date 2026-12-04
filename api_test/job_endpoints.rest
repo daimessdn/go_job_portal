@@ -45,3 +45,8 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNzYWIiLCJV
   "max_salary": 2500000,
   "type": "full-time"
 }
+
+### update job
+DELETE http://localhost:8080/jobs/2
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNzYWIiLCJVc2VySUQiOjEsIklzQWRtaW4iOnRydWUsImV4cCI6MTc5NjQwNTQ3Nn0.ZdYuN854Vt-Vs4-XHSZLvDlAQgGIAi61JJjgcXL2Ld0
