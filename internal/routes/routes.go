@@ -22,5 +22,6 @@ func InitRoutes(r *gin.Engine, db *sql.DB) {
 	authenticated.POST("/users/:id/picture", handlers.UpdateUserProfilePictureHandler(db))
 
 	authenticated.POST("/jobs", handlers.CreateJobHandler(db))
+	authenticated.GET("/jobs", handlers.GetAllJobsHandler(db))
 
 }

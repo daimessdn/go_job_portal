@@ -22,3 +22,26 @@ func CreateJob(db *sql.DB, job *models.Job) (*models.Job, error) {
 	job.ID = int(id)
 	return job, nil
 }
+
+func GetAllJobs(db *sql.DB) ([]models.Job, error) {
+	rows, err := db.Query("SELECT * FROM jobs")
+
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	var jobs []models.Job
+	for rows.Next() {
+		var job models.Job
+		if err := rows.Scan(&job.ID, &job.Title, &job.Description, &job.Company, &job.Location, &job.MinSalary, &job.MaxSalary, &job.Type, &job.ExperienceLevel, &job.Skills, &job.UserID, &job.CreatedAt); err != nil {
+			return nil, err
+		}
+
+		jobs = append(jobs, job)
+	}
+
+	return jobs, nil
+
+}
