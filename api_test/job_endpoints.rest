@@ -3,18 +3,23 @@ Content-Type: application/json
 Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNzYWIiLCJVc2VySUQiOjEsIklzQWRtaW4iOnRydWUsImV4cCI6MTc5NjQwNTQ3Nn0.ZdYuN854Vt-Vs4-XHSZLvDlAQgGIAi61JJjgcXL2Ld0
 
 {
-  "title": "Golang developer",
-  "description": "Golang senior developers",
+  "title": "Node.js Developer",
+  "description": "Node.js junior developer",
   "location": "Hydrabad",
   "company": "ABC",
   "min_salary": 1500000,
-  "experience_level": "senior",
-  "skills": "Golang",
+  "experience_level": "junior",
+  "skills": "Node.js",
   "max_salary": 2500000,
   "type": "full-time"
 }
 
 ### GET get all jobs
 GET http://localhost:8080/jobs
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNzYWIiLCJVc2VySUQiOjEsIklzQWRtaW4iOnRydWUsImV4cCI6MTc5NjQwNTQ3Nn0.ZdYuN854Vt-Vs4-XHSZLvDlAQgGIAi61JJjgcXL2Ld0
+
+###  get all jobs by user handler
+GET http://localhost:8080/jobs-by-user
 Content-Type: application/json
 Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNzYWIiLCJVc2VySUQiOjEsIklzQWRtaW4iOnRydWUsImV4cCI6MTc5NjQwNTQ3Nn0.ZdYuN854Vt-Vs4-XHSZLvDlAQgGIAi61JJjgcXL2Ld0

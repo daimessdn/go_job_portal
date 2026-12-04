@@ -43,3 +43,16 @@ func GetAllJobsHandler(db *sql.DB) gin.HandlerFunc {
 		c.JSON(http.StatusOK, jobs)
 	}
 }
+
+func GetAllJobsByUserHandler(db *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		jobs, err := services.GetAllJobsByUser(db, c.GetInt("userID"))
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+
+		c.JSON(http.StatusOK, jobs)
+	}
+}
