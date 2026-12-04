@@ -14,3 +14,7 @@ func UpdateUserProfile(db *sql.DB, id int, username string, email string) (*mode
 	user := &models.User{ID: id, Username: username, Email: email}
 	return repository.UpdateUserProfile(db, user)
 }
+
+func UpdateProfilePicture(db *sql.DB, id int, profilePicture string) error {
+	return repository.UpdateProfilePicture(db, id, profilePicture)
+}

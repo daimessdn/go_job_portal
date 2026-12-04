@@ -2,8 +2,11 @@ package handlers
 
 import (
 	"database/sql"
+	"fmt"
 	"job_portal/internal/services"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
@@ -63,5 +66,52 @@ func UpdateUserProfileHandler(db *sql.DB) gin.HandlerFunc {
 		}
 
 		c.JSON(http.StatusOK, updateUser)
+	}
+}
+
+func UpdateUserProfilePictureHandler(db *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		id, err := strconv.Atoi(c.Param("id"))
+
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid user ID"})
+			return
+		}
+
+		userID := c.GetInt("userID")
+		isAdmin := c.GetBool("isAdmin")
+
+		if !isAdmin && userID != id {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "this user not allowed to update this user profile"})
+			return
+		}
+
+		file, err := c.FormFile("profile_picture")
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "error uploading file"})
+			return
+		}
+
+		if err := os.MkdirAll(os.Getenv("UPLOAD_DIR"), os.ModePerm); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "error creating file directory"})
+			return
+		}
+
+		filename := fmt.Sprintf("%d-%s", id, filepath.Base(file.Filename))
+		filePath := filepath.Join(os.Getenv("UPLOAD_DIR"), filename)
+
+		if err := c.SaveUploadedFile(file, filePath); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "error saving uploaded file"})
+			return
+		}
+
+		err = services.UpdateProfilePicture(db, id, filename)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "error updating uploaded file in db"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"message": "updated profile picture"})
 	}
 }
