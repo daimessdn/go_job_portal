@@ -30,14 +30,14 @@ func GetUserById(db *sql.DB, id int) (*models.User, error) {
 	return &user, nil
 }
 
-
 func GetUserByName(db *sql.DB, username string) (*models.User, error) {
 	user := &models.User{}
 
 	err := db.QueryRow("SELECT * FROM users where username = ?", username).Scan(&user.ID, &user.Username, &user.Password, &user.Email, &user.CreatedAt, &user.UpdatedAt, &user.IsAdmin, &user.ProfilePicture)
 
-	if ersr != nil {
+	if err != nil {
 		return nil, err
 	}
-	return &user, nil
+
+	return user, nil
 }

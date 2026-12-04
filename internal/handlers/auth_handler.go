@@ -17,7 +17,14 @@ func LoginHandler(db *sql.DB) gin.HandlerFunc {
 			return
 		}
 
-		services.LoginUser(db, user.Username, user.Password)
+		token, err := services.LoginUser(db, user.Username, user.Password)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "invalid credentials"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"token": token})
 	}
 }
 
